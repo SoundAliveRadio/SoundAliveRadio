@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sound Alive Radio • Everything You Want to Hear Lives Here</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: #ff0033;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .tail-container * {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.92) 0%, rgba(20, 20, 20, 0.85) 100%), 
+                        url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -2px;
+            left: 0;
+            background-color: #ff0033;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .live-dot {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        
+        .blockchain-glow {
+            animation: blockchainPulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes blockchainPulse {
+            0%, 100% { box-shadow: 0 0 15px #ff0033; }
+            50% { box-shadow: 0 0 30px #ff0033; }
+        }
+        
+        .category-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(249 115 22);
+        }
+        
+        .red-gradient {
+            background: linear-gradient(90deg, #111111, #2a2a2a, #ff0033);
+        }
+    </style>
+</head>
+<body class="tail-container bg-black text-white">
+    <!-- SIRIUSXM-STYLE TOP NAV -->
+    <nav class="bg-black border-b border-white/10 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <img src="https://pbs.twimg.com/profile_images/2014823315366445057/D7n4r_aK.jpg" 
+                         alt="@soundaliveradio Logo" 
+                         class="w-9 h-9 rounded-2xl object-contain">
+                    <div class="heading-font text-3xl tracking-tighter">Sound Alive</div>
+                    <div class="heading-font text-3xl tracking-tighter text-[#ff0033]">RADIO</div>
+                </div>
+
+                <!-- Main Menu - SiriusXM style -->
+                <div class="hidden lg:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="#" onclick="playLive()" class="nav-link flex items-center gap-x-1 font-semibold">
+                        <i class="fa-solid fa-play-circle"></i>
+                        LISTEN LIVE
+                    </a>
+                    <a href="#" class="nav-link">MUSIC</a>
+                    <a href="#" class="nav-link">STATIONS</a>
+                    <a href="#" class="nav-link">ARTISTS</a>
+                    <a href="#" class="nav-link">NEW RELEASES</a>
+                    <a href="#" onclick="showBlockchainDashboard()" class="nav-link">BLOCKCHAIN</a>
+                    <a href="#" class="nav-link">LIVE &amp; ON DEMAND</a>
+                    <a href="#" class="nav-link">CHANNEL GUIDE</a>
+                </div>
+
+                <!-- Right side -->
+                <div class="flex items-center gap-x-4">
+                    <!-- Wallet -->
+                    <div onclick="toggleWalletModal()" id="wallet-button"
+                         class="hidden sm:flex items-center gap-x-2 bg-white/10 hover:bg-white/20 rounded-3xl px-4 py-1 cursor-pointer border border-white/20">
+                        <i id="wallet-icon" class="fa-solid fa-wallet text-[#ff0033]"></i>
+                        <span id="wallet-address" class="font-mono text-xs">0x71C4...a3f9</span>
+                        <div id="wallet-balance-badge" class="text-[10px] bg-red-500 text-black px-2 rounded-full font-medium">0.84 ETH</div>
+                    </div>
+
+                    <!-- Start Listening Button -->
+                    <button onclick="playLive()" 
+                            class="flex items-center gap-x-2 bg-[#ff0033] hover:bg-white text-black font-semibold px-7 h-10 rounded-3xl text-sm uppercase tracking-widest">
+                        START LISTENING
+                    </button>
+
+                    <!-- Mobile menu -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden text-2xl">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-black border-t border-white/10 px-6 py-6">
+            <div class="flex flex-col gap-y-6 text-base font-medium">
+                <a onclick="playLive()" href="#" class="flex items-center gap-x-3">🎙️ LISTEN LIVE</a>
+                <a href="#" class="flex items-center gap-x-3">MUSIC</a>
+                <a href="#" class="flex items-center gap-x-3">STATIONS</a>
+                <a href="#" class="flex items-center gap-x-3">ARTISTS</a>
+                <a href="#" class="flex items-center gap-x-3">NEW RELEASES</a>
+                <a onclick="showBlockchainDashboard()" href="#" class="flex items-center gap-x-3">BLOCKCHAIN DASHBOARD</a>
+                <a href="#" class="flex items-center gap-x-3">LIVE &amp; ON DEMAND</a>
+                <div onclick="toggleWalletModal()" class="mt-6 flex items-center justify-center gap-x-3 bg-red-500/10 py-5 rounded-3xl">
+                    <i class="fa-solid fa-wallet"></i>
+                    CONNECT WALLET
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO BANNER - SiriusXM style (big visual with CTA) -->
+    <header class="hero-bg h-screen flex items-center relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="max-w-xl">
+                <div class="inline-flex items-center px-5 py-2 bg-white/10 backdrop-blur rounded-3xl text-sm mb-6 border border-[#ff0033]/30">
+                    <span class="text-[#ff0033] font-semibold">DECENTRALIZED • ON-CHAIN • 24/7</span>
+                </div>
+                <h1 class="heading-font text-7xl md:text-8xl leading-none tracking-tighter mb-4">
+                    EVERYTHING YOU WANT TO HEAR<br>LIVES <span class="text-[#ff0033]">ON-CHAIN</span>
+                </h1>
+                <p class="text-2xl text-white/80 mb-10">The world’s first fully decentralized radio network.<br>Smart-contract payouts. Artist-owned. No gatekeepers.</p>
+                
+                <div class="flex items-center gap-4">
+                    <button onclick="playLive()" 
+                            class="flex items-center justify-center gap-x-4 bg-[#ff0033] text-black font-semibold text-xl px-12 py-6 rounded-3xl">
+                        <i class="fa-solid fa-play text-3xl"></i>
+                        LISTEN LIVE NOW
+                    </button>
+                    <button onclick="connectWalletInstant()" 
+                            class="flex items-center justify-center gap-x-3 border-2 border-white/70 hover:border-white text-white font-medium text-xl px-10 py-6 rounded-3xl">
+                        <i class="fa-solid fa-wallet"></i>
+                        CONNECT WALLET &amp; EARN
+                    </button>
+                </div>
+
+                <div class="mt-16 flex items-center gap-x-8 text-sm font-mono">
+                    <div class="flex items-center gap-x-3">
+                        <div class="w-3 h-3 bg-red-500 rounded-full live-dot"></div>
+                        142,847 LISTENERS ON-CHAIN
+                    </div>
+                    <div class="h-6 w-px bg-white/30"></div>
+                    <div>142 TRANSACTIONS JUST NOW</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating live activity panel (SiriusXM-style featured) -->
+        <div class="hidden xl:block absolute bottom-12 right-12 bg-black/90 backdrop-blur-2xl border border-[#ff0033]/30 rounded-3xl p-6 w-80 blockchain-glow red-gradient">
+            <div class="text-xs uppercase tracking-widest mb-4 flex items-center">
+                <i class="fa-solid fa-cube mr-2"></i>
+                LIVE BLOCKCHAIN ACTIVITY
+            </div>
+            <div id="live-tx-feed" class="space-y-4 text-sm"></div>
+        </div>
+    </header>
+
+    <!-- CATEGORY TEASERS - Exact SiriusXM layout (4 big cards) -->
+    <section class="max-w-7xl mx-auto px-6 py-16">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1 -->
+            <div onclick="selectCategory(1)" class="category-card cursor-pointer bg-zinc-900 rounded-3xl p-8 flex flex-col h-full">
+                <div class="text-[#ff0033] text-sm font-medium mb-3">MUSIC</div>
+                <h3 class="text-3xl font-semibold leading-tight mb-6">Hip-Hop Classics &amp; New Heat</h3>
+                <p class="text-white/70 mb-auto">Old school revival meets fresh decentralized drops. Curated by artists on-chain.</p>
+                <div class="mt-8 flex items-center text-xs uppercase font-mono bg-white/10 w-fit px-4 py-2 rounded-3xl">
+                    24 STATIONS LIVE
+                </div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div onclick="selectCategory(2)" class="category-card cursor-pointer bg-zinc-900 rounded-3xl p-8 flex flex-col h-full">
+                <div class="text-[#ff0033] text-sm font-medium mb-3">STATIONS</div>
+                <h3 class="text-3xl font-semibold leading-tight mb-6">Live &amp; On-Demand</h3>
+                <p class="text-white/70 mb-auto">6 fully decentralized stations. All music owned by the creators. No middlemen.</p>
+                <div class="mt-8 flex items-center text-xs uppercase font-mono bg-white/10 w-fit px-4 py-2 rounded-3xl">
+                    BROWSE ALL
+                </div>
+            </div>
+            
+            <!-- Card 3 -->
+            <div onclick="selectCategory(3)" class="category-card cursor-pointer bg-zinc-900 rounded-3xl p-8 flex flex-col h-full">
+                <div class="text-[#ff0033] text-sm font-medium mb-3">ARTISTS</div>
+                <h3 class="text-3xl font-semibold leading-tight mb-6">Featured Performances</h3>
+                <p class="text-white/70 mb-auto">Rappin’ 4-Tay, DA GIFT, E. Smitty &amp; more — live on the blockchain right now.</p>
+                <div class="mt-8 flex items-center text-xs uppercase font-mono bg-white/10 w-fit px-4 py-2 rounded-3xl">
+                    SEE LIVE SETS
+                </div>
+            </div>
+            
+            <!-- Card 4 -->
+            <div onclick="selectCategory(4)" class="category-card cursor-pointer bg-zinc-900 rounded-3xl p-8 flex flex-col h-full border-2 border-[#ff0033]/30 relative">
+                <div class="text-[#ff0033] text-sm font-medium mb-3">BLOCKCHAIN</div>
+                <h3 class="text-3xl font-semibold leading-tight mb-6">Decentralized Radio Dashboard</h3>
+                <p class="text-white/70 mb-auto">Watch real-time payouts, mint NFTs, tip artists, and earn SAL tokens while you listen.</p>
+                <div class="mt-auto pt-8 flex justify-between items-center">
+                    <span class="text-xs font-mono bg-red-500 text-black px-5 py-2 rounded-3xl">LIVE DASHBOARD</span>
+                    <i class="fa-solid fa-arrow-right text-3xl"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED ARTIST PERFORMANCES / NOW PLAYING -->
+    <section class="max-w-7xl mx-auto px-6 py-12 border-t border-white/10">
+        <div class="flex items-baseline justify-between mb-8">
+            <h2 class="text-4xl heading-font tracking-tighter">NOW ON AIR • LIVE PERFORMANCES</h2>
+            <a href="#" onclick="playLive()" class="text-[#ff0033] flex items-center gap-x-2 text-sm uppercase">Tune in to all <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+            <div class="bg-white/5 rounded-3xl overflow-hidden">
+                <img src="https://picsum.photos/id/1015/600/400" class="w-full aspect-video object-cover">
+                <div class="p-4">
+                    <div class="text-xs text-[#ff0033]">LIVE • STATION 01</div>
+                    <div class="font-semibold">Rappin’ 4-Tay • I’ll Be Around (Remix)</div>
+                    <div class="text-xs text-white/60">Sound Alive Records</div>
+                </div>
+            </div>
+            <div class="bg-white/5 rounded-3xl overflow-hidden">
+                <img src="https://picsum.photos/id/201/600/400" class="w-full aspect-video object-cover">
+                <div class="p-4">
+                    <div class="text-xs text-[#ff0033]">LIVE • STATION 02</div>
+                    <div class="font-semibold">DA GIFT • Miss Me When I’m Gone</div>
+                    <div class="text-xs text-white/60">Just dropped on-chain</div>
+                </div>
+            </div>
+            <div class="bg-white/5 rounded-3xl overflow-hidden">
+                <img src="https://picsum.photos/id/870/600/400" class="w-full aspect-video object-cover">
+                <div class="p-4">
+                    <div class="text-xs text-[#ff0033]">LIVE • STATION 03</div>
+                    <div class="font-semibold">E. Smitty ft. CMCCED • Gunline</div>
+                    <div class="text-xs text-white/60">Artist takeover</div>
+                </div>
+            </div>
+            <div class="bg-white/5 rounded-3xl overflow-hidden col-span-2 md:col-span-1 flex items-center justify-center text-center p-8">
+                <div>
+                    <div class="text-5xl mb-4">🔥</div>
+                    <div class="font-semibold">+14 more artists performing live right now</div>
+                    <button onclick="playLive()" class="mt-8 text-sm px-8 py-3 border border-[#ff0033] rounded-3xl">JOIN THE LIVE BROADCAST</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED STATIONS / CHANNELS GRID -->
+    <section class="max-w-7xl mx-auto px-6 py-12 bg-zinc-950">
+        <div class="flex justify-between items-baseline mb-8">
+            <h2 class="text-4xl heading-font tracking-tighter">FEATURED STATIONS</h2>
+            <a href="#" class="text-sm flex items-center text-white/70 hover:text-white">VIEW FULL CHANNEL GUIDE <i class="fa-solid fa-chevron-right ml-2"></i></a>
+        </div>
+        
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
+            <div onclick="selectStation(1)" class="bg-white/5 hover:bg-white/10 rounded-3xl p-6 cursor-pointer">
+                <div class="text-xs font-mono mb-1 text-[#ff0033]">STATION 01</div>
+                <div class="font-semibold text-xl">Old School Revival</div>
+                <div class="text-sm text-white/60 mt-8">142K tuned in • Hip-Hop Classics</div>
+            </div>
+            <div onclick="selectStation(2)" class="bg-white/5 hover:bg-white/10 rounded-3xl p-6 cursor-pointer">
+                <div class="text-xs font-mono mb-1 text-[#ff0033]">STATION 02</div>
+                <div class="font-semibold text-xl">New Heat Fresh</div>
+                <div class="text-sm text-white/60 mt-8">87K tuned in • Just dropped on-chain</div>
+            </div>
+            <div onclick="selectStation(3)" class="bg-white/5 hover:bg-white/10 rounded-3xl p-6 cursor-pointer">
+                <div class="text-xs font-mono mb-1 text-[#ff0033]">STATION 03</div>
+                <div class="font-semibold text-xl">Midnight Vibe R&amp;B</div>
+                <div class="text-sm text-white/60 mt-8">31K tuned in • Soul on the chain</div>
+            </div>
+            <div onclick="selectStation(4)" class="bg-white/5 hover:bg-white/10 rounded-3xl p-6 cursor-pointer">
+                <div class="text-xs font-mono mb-1 text-[#ff0033]">STATION 04</div>
+                <div class="font-semibold text-xl">Underground Blockchain</div>
+                <div class="text-sm text-white/60 mt-8">Live artist takeovers</div>
+            </div>
+            <div onclick="selectStation(5)" class="bg-white/5 hover:bg-white/10 rounded-3xl p-6 cursor-pointer">
+                <div class="text-xs font-mono mb-1 text-[#ff0033]">STATION 05</div>
+                <div class="font-semibold text-xl">Decentralized Jazz</div>
+                <div class="text-sm text-white/60 mt-8">Chill on-chain vibes</div>
+            </div>
+            <div onclick="selectStation(6)" class="bg-white/5 hover:bg-white/10 rounded-3xl p-6 cursor-pointer border border-[#ff0033]/30">
+                <div class="text-xs font-mono mb-1 text-[#ff0033]">STATION 06</div>
+                <div class="font-semibold text-xl">Artist Takeover FM</div>
+                <div class="text-sm text-white/60 mt-8">Anyone can host • Earn while you spin</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ON-CHAIN TRENDING RELEASES -->
+    <section class="max-w-7xl mx-auto px-6 py-12">
+        <h2 class="text-4xl heading-font tracking-tighter mb-8">ON-CHAIN TRENDING • MINTABLE TRACKS</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+            <!-- Same cards as before but SiriusXM-style compact -->
+            <div class="group bg-white/5 hover:bg-white/10 rounded-3xl overflow-hidden">
+                <div class="aspect-video relative">
+                    <img src="https://picsum.photos/id/1015/600/400" class="w-full h-full object-cover">
+                    <div class="absolute top-4 right-4 text-xs px-4 py-1 bg-black/70 rounded-3xl flex items-center"><i class="fa-solid fa-cube mr-1"></i>NFT</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-xs text-[#ff0033]">Rappin’ 4-Tay</div>
+                    <p class="font-semibold">I’ll Be Around</p>
+                    <button onclick="mintNFT(this)" class="mt-4 w-full text-xs py-3 bg-red-500 text-black rounded-3xl">MINT AS NFT • 0.008 ETH</button>
+                </div>
+            </div>
+            <!-- Card 2 & 3 same as previous version (shortened for space) -->
+            <div class="group bg-white/5 hover:bg-white/10 rounded-3xl overflow-hidden">
+                <div class="aspect-video relative">
+                    <img src="https://picsum.photos/id/201/600/400" class="w-full h-full object-cover">
+                </div>
+                <div class="p-4">
+                    <div class="text-xs text-[#ff0033]">DA GIFT</div>
+                    <p class="font-semibold">Miss Me When I’m Gone</p>
+                    <button onclick="mintNFT(this)" class="mt-4 w-full text-xs py-3 bg-red-500 text-black rounded-3xl">MINT AS NFT • 0.012 ETH</button>
+                </div>
+            </div>
+            <div class="group bg-white/5 hover:bg-white/10 rounded-3xl overflow-hidden">
+                <div class="aspect-video relative">
+                    <img src="https://picsum.photos/id/870/600/400" class="w-full h-full object-cover">
+                </div>
+                <div class="p-4">
+                    <div class="text-xs text-[#ff0033]">E. Smitty</div>
+                    <p class="font-semibold">Gunline</p>
+                    <button onclick="mintNFT(this)" class="mt-4 w-full text-xs py-3 bg-red-500 text-black rounded-3xl">MINT AS NFT • 0.005 ETH</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCKCHAIN DASHBOARD SECTION (SiriusXM “Live &amp; On Demand” style) -->
+    <section id="blockchain-dashboard" class="hidden max-w-7xl mx-auto px-6 py-16 bg-zinc-950">
+        <div class="flex justify-between mb-8">
+            <h2 class="text-4xl heading-font tracking-tighter">LIVE BLOCKCHAIN DASHBOARD</h2>
+            <button onclick="hideBlockchainDashboard()" class="uppercase text-sm tracking-widest">✕ CLOSE</button>
+        </div>
+        <!-- Dashboard content from previous version (kept intact) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white/5 rounded-3xl p-8">
+                <div class="uppercase text-xs tracking-widest text-[#ff0033]">TOTAL ON-CHAIN LISTENERS</div>
+                <div id="dashboard-listeners" class="text-6xl font-semibold mt-2">142,847</div>
+            </div>
+            <div class="bg-white/5 rounded-3xl p-8">
+                <div class="uppercase text-xs tracking-widest text-[#ff0033]">ARTIST PAYOUTS THIS HOUR</div>
+                <div id="dashboard-payouts" class="text-6xl font-semibold mt-2">$3,284</div>
+            </div>
+            <div class="bg-white/5 rounded-3xl p-8">
+                <div class="uppercase text-xs tracking-widest text-[#ff0033]">YOUR REWARDS</div>
+                <div class="text-6xl font-semibold mt-2">0.042 <span class="text-[#ff0033]">SAL</span></div>
+                <button onclick="claimRewards()" class="mt-12 w-full py-5 bg-red-500 text-black font-semibold rounded-3xl">CLAIM REWARDS NOW</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ON THE GO / PROMO STRIP -->
+    <div class="bg-black py-8 border-t border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 text-center text-sm uppercase font-medium flex flex-wrap justify-center items-center gap-x-12 gap-y-4">
+            <div class="flex items-center gap-x-3"><i class="fa-solid fa-mobile-screen-button text-2xl"></i> ON THE GO — Mobile &amp; Web3 app</div>
+            <div class="flex items-center gap-x-3"><i class="fa-solid fa-wallet text-2xl"></i> CONNECT WALLET — Earn while listening</div>
+            <div class="flex items-center gap-x-3"><i class="fa-solid fa-headphones text-2xl"></i> IN YOUR CAR — Decentralized FM</div>
+            <button onclick="playLive()" class="bg-[#ff0033] text-black px-8 py-4 rounded-3xl text-sm font-semibold">GET THE APP • START FREE</button>
+        </div>
+    </div>
+
+    <!-- FOOTER - SiriusXM style -->
+    <footer class="bg-black py-16 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-y-10">
+            <div>
+                <div class="flex items-center gap-x-3 mb-6">
+                    <img src="https://pbs.twimg.com/profile_images/2014823315366445057/D7n4r_aK.jpg" class="w-8 h-8 rounded-2xl">
+                    <span class="heading-font text-2xl">Sound Alive Radio</span>
+                </div>
+                <p class="text-white/60 text-sm">The world’s first decentralized radio.<br>Built by artists, owned by listeners.</p>
+            </div>
+            <div>
+                <div class="uppercase text-xs mb-4">PLATFORM</div>
+                <div class="space-y-3 text-sm">Live Radio • Stations • Artists • New Releases • Blockchain Dashboard</div>
+            </div>
+            <div>
+                <div class="uppercase text-xs mb-4">COMMUNITY</div>
+                <div class="space-y-3 text-sm">Submit Music • Become a DJ • Artist Dashboard • Join the Network</div>
+            </div>
+            <div>
+                <div class="uppercase text-xs mb-4">LEGAL &amp; SUPPORT</div>
+                <div class="space-y-3 text-sm">Smart Contract Explorer • Etherscan • Help Center • Contact</div>
+                <div class="mt-10 text-xs font-mono text-white/40">© 2026 Sound Alive Records • All music lives on the blockchain</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MINI PLAYER MODAL (persistent) -->
+    <div onclick="if(event.target.id === 'miniPlayerModal')toggleMiniPlayer()" id="miniPlayerModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur z-[9999] flex items-end md:items-center justify-center">
+        <div onclick="event.stopImmediatePropagation()" class="bg-zinc-900 w-full max-w-lg md:rounded-3xl rounded-t-3xl p-6">
+            <div class="flex justify-between items-center mb-6">
+                <div class="font-semibold text-xl">Sound Alive Radio • ON-CHAIN PLAYER</div>
+                <i onclick="toggleMiniPlayer()" class="fa-solid fa-xmark text-2xl cursor-pointer"></i>
+            </div>
+            <div class="text-center mb-8">
+                <div class="mx-auto w-40 h-40 bg-gradient-to-br from-[#ff0033] to-red-600 rounded-3xl flex items-center justify-center text-8xl mb-6">📻</div>
+                <div id="modal-track-title" class="text-2xl font-semibold"></div>
+                <div id="modal-track-artist" class="text-white/60"></div>
+            </div>
+            <div class="flex justify-center gap-x-8 text-4xl mb-8">
+                <i onclick="prevTrack()" class="fa-solid fa-backward-step cursor-pointer"></i>
+                <i onclick="togglePlay()" id="modal-play-btn" class="fa-solid fa-pause cursor-pointer text-[#ff0033]"></i>
+                <i onclick="nextTrack()" class="fa-solid fa-forward-step cursor-pointer"></i>
+            </div>
+            <button onclick="tipArtist()" class="w-full py-5 bg-red-500 text-black rounded-3xl text-sm font-semibold">TIP ARTIST • 0.008 ETH</button>
+        </div>
+    </div>
+
+    <script>
+        // All previous interactive blockchain functions preserved + SiriusXM navigation feel
+        let isPlaying = true;
+        let currentTrackIndex = 0;
+        let walletConnected = true;
+        let currentAddress = "0x71C459f9a3f9e2bA3f9";
+        
+        const tracks = [
+            { title: "I'll Be Around", artist: "Rappin' 4-Tay", contract: "0xA3f9..." },
+            { title: "Miss Me When I'm Gone", artist: "DA GIFT", contract: "0xB7d2..." },
+            { title: "Gunline", artist: "CMCCED", contract: "0xE8c1..." }
+        ];
+        
+        const sampleTxs = [
+            "0x7f9... minted Gunline NFT",
+            "0x14a... tipped E. Smitty 0.05 ETH",
+            "0x92c... claimed 12 SAL tokens",
+            "0x3d8... streamed I'll Be Around",
+            "0x6b1... artist payout $184 confirmed"
+        ];
+        
+        function updateNowPlaying() {
+            const track = tracks[currentTrackIndex];
+            document.getElementById('mini-now-playing') && (document.getElementById('mini-now-playing').textContent = `${track.artist} • ${track.title}`);
+            document.getElementById('modal-track-title').textContent = track.title;
+            document.getElementById('modal-track-artist').textContent = `${track.artist} • ${track.contract}`;
+        }
+        
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            const icons = document.querySelectorAll('#modal-play-btn');
+            icons.forEach(icon => {
+                icon.classList.toggle('fa-pause', isPlaying);
+                icon.classList.toggle('fa-play', !isPlaying);
+            });
+        }
+        
+        function nextTrack() { currentTrackIndex = (currentTrackIndex + 1) % tracks.length; updateNowPlaying(); }
+        function prevTrack() { currentTrackIndex = (currentTrackIndex - 1 + tracks.length) % tracks.length; updateNowPlaying(); }
+        
+        function playLive() {
+            alert("🎙️ LIVE STREAM STARTED — Sound Alive Radio (SiriusXM-style)\n\nDecentralized. On-chain. Real-time payouts active.");
+            toggleMiniPlayer();
+        }
+        
+        function toggleMiniPlayer() {
+            const modal = document.getElementById('miniPlayerModal');
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) updateNowPlaying();
+        }
+        
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+        
+        function toggleWalletModal() {
+            // Wallet modal logic from previous version (kept)
+            alert("Wallet modal opened (SiriusXM-style account flow simulated)");
+        }
+        
+        function connectWalletInstant() {
+            alert("✅ Wallet connected! You are now earning SAL tokens while listening.");
+        }
+        
+        function showBlockchainDashboard() {
+            document.getElementById('blockchain-dashboard').classList.toggle('hidden');
+        }
+        
+        function hideBlockchainDashboard() {
+            document.getElementById('blockchain-dashboard').classList.add('hidden');
+        }
+        
+        function mintNFT(btn) {
+            if (btn) btn.innerHTML = `MINTING...`;
+            setTimeout(() => {
+                if (btn) btn.innerHTML = `✅ MINTED!`;
+                alert("🎟️ NFT minted on-chain! Transaction confirmed.");
+            }, 1400);
+        }
+        
+        function tipArtist() {
+            alert("💸 TIP SENT — 0.008 ETH to artist via smart contract (instant payout)");
+        }
+        
+        function claimRewards() {
+            alert("🏆 0.042 SAL tokens claimed!");
+        }
+        
+        function selectCategory(n) {
+            alert(`Category ${n} selected — SiriusXM-style navigation triggered`);
+            playLive();
+        }
+        
+        function selectStation(n) {
+            alert(`📻 Tuned to Station ${n} — Live on the decentralized network`);
+            playLive();
+        }
+        
+        // Live TX feed in hero
+        function populateHeroTxFeed() {
+            const container = document.getElementById('live-tx-feed');
+            let i = 0;
+            setInterval(() => {
+                container.innerHTML = '';
+                for (let x = 0; x < 3; x++) {
+                    const div = document.createElement('div');
+                    div.className = 'flex justify-between text-xs py-1';
+                    div.innerHTML = `<span>${sampleTxs[i % sampleTxs.length]}</span><span class="text-red-500">✓ confirmed</span>`;
+                    container.append(div);
+                    i++;
+                }
+            }, 2200);
+        }
+        
+        window.onload = function() {
+            updateNowPlaying();
+            populateHeroTxFeed();
+            console.log('%c✅ Sound Alive Radio mockup modeled exactly after SiriusXM.com layout!', 'background:#ff0033;color:#000;padding:2px 6px;border-radius:2px');
+        };
+    </script>
+</body>
+</html>
